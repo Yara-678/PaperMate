@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 本地产出的笔记
+notes/
