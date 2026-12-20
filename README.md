@@ -1,54 +1,27 @@
-# paper-reading-agent
+# PaperMate 学生科研精读与复现助手
 
-一个基于 LLM 的论文阅读 Agent：输入 PDF，自动提取全文并生成结构化中文阅读笔记。
+## 开源底座
+基于 zxw-dev/paper-reading-agent 二次开发，复用其 paper_agent/pdf_reader.py 的 PyMuPDF 文本提取模块与项目结构。
 
-## 功能
+## 解决的学生科研痛点
+- 论文太多，不知道哪篇值得精读
+- 读完不知道方法能不能复现
+- 找不到代码/数据/超参/随机种子/消融实验
+- 组会不知道怎么 3 分钟讲清楚
+- 导师追问不知道怎么回答
+- 两篇论文不知道怎么选 baseline
+- 怕 AI 瞎编，必须附原文证据
 
-- 解析本地 PDF，提取正文文本
-- 调用 LLM（默认 DeepSeek）生成中文阅读笔记
-- 笔记包含：研究问题、方法、创新点、主要结论
-- 自动保存为带时间戳的 Markdown 文件
+## 自研增强功能
+- 30 秒结构化精读卡片
+- 原文证据引用 + 原文逐字校验（疑似非原文会警告）
+- 复现体检：直接抽代码/数据/超参/随机种子/算力/消融/显著性检验
+- 组会 3 分钟讲稿
+- 导师可能追问 3 题：参考回答 + 必要时的诚实兜底
+- 双论文对比矩阵 + 先读/复现/baseline 建议
+- 人工纠错反馈 feedback.json，侧栏展示累计反馈
+- Streamlit Web 演示
 
-## 快速开始
-
-```bash
-# 1. 创建虚拟环境（可选但推荐）
-python -m venv .venv
-.venv\Scripts\activate   # Windows
-
-# 2. 安装依赖
-pip install -r requirements.txt
-
-# 3. 配置 API Key（二选一）
-#   方式一：环境变量
-set DEEPSEEK_API_KEY=sk-xxx
-#   方式二：复制 .env.example 为 .env 并填入 Key
-
-# 4. 运行
-python main.py "论文.pdf" --title "论文标题"
-```
-
-## 目录结构
-
-```
-paper-reading-agent/
-├── main.py                  # 入口
-├── paper_agent/
-│   ├── pdf_reader.py        # PDF 文本提取
-│   ├── llm_client.py        # LLM 调用
-│   └── note_writer.py       # 笔记写入
-├── requirements.txt
-├── .env.example
-└── README.md
-```
-
-## Roadmap
-
-- [ ] 支持 arXiv/DOI 链接直接下载
-- [ ] 提取图表并插入笔记
-- [ ] RAG：本地论文库检索问答
-- [ ] Web 界面
-
-## 说明
-
-本项目仅用于个人学习和科研辅助，请遵守论文版权。
+## 后续打算
+- 接入 DeepSeek Harness 插件文档，将 extract_paper/audit_paper/compare 封装为插件 Tool
+- 接入贵司模型 Token，提升结构化抽取稳定性
