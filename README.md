@@ -21,7 +21,3 @@
 - 双论文对比矩阵 + 先读/复现/baseline 建议
 - 人工纠错反馈 feedback.json，侧栏展示累计反馈
 - Streamlit Web 演示
-
-## 后续打算
-- 接入 DeepSeek Harness 插件文档，将 extract_paper/audit_paper/compare 封装为插件 Tool
-- 接入贵司模型 Token，提升结构化抽取稳定性
